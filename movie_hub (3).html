@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>Movie Hub — Legal Movie Downloads</title>
+<style>
+:root{--bg:#09090d;--panel:#14141c;--panel2:#1b1b25;--red:#ef233c;--muted:#a5a5b3;--white:#f7f7fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#4a101d 0,transparent 36%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+a{color:inherit;text-decoration:none}.wrap{max-width:1160px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:#09090de8;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:22px;font-weight:900;letter-spacing:.4px}.brand span{color:var(--red)}.navlinks{display:flex;gap:22px;color:#d5d5df;font-size:14px}.navlinks a:hover{color:#ff5265}
+.hero{padding:58px 0 38px}.eyebrow{color:#ff6677;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(36px,7vw,66px);line-height:1.02;max-width:700px;margin:12px 0}.hero h1 em{font-style:normal;color:var(--red)}.hero p{max-width:600px;color:var(--muted);font-size:16px}
+.searchrow{display:flex;gap:10px;max-width:650px;margin-top:25px}.searchrow input{min-width:0;flex:1;background:#171720;border:1px solid #343441;border-radius:12px;padding:15px 16px;color:white;font-size:15px;outline:none}.searchrow input:focus{border-color:var(--red)}button,.btn{border:0;border-radius:12px;padding:13px 18px;background:var(--red);color:white;font-weight:800;cursor:pointer}.btn:hover,button:hover{background:#ff4056}
+.section{padding:25px 0 38px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}.section h2{font-size:24px;margin:0}.sectionhead p{color:var(--muted);margin:4px 0 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#1a1a24,#111118);border:1px solid #ffffff12;border-radius:16px;overflow:hidden;transition:.2s;display:flex;flex-direction:column}.card:hover{transform:translateY(-4px);border-color:#ef233c88}.poster{height:178px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#3a101b,#14141d 65%)}.poster:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff1c;border-radius:50%;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff05}.poster .symbol{font-size:58px;z-index:1;filter:drop-shadow(0 8px 20px #000)}.poster small{position:absolute;bottom:12px;left:14px;color:#ffffffa8;letter-spacing:2px;font-size:10px;font-weight:800}
+.cardbody{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}.tag{font-size:10px;letter-spacing:1.3px;color:#ff7584;font-weight:900;text-transform:uppercase}.card h3{margin:0;font-size:18px}.card p{margin:0;color:var(--muted);font-size:13px;flex:1}.card .btn{display:inline-block;text-align:center;margin-top:9px;font-size:13px;padding:11px}
+.notice{background:#29151a;border:1px solid #73303b;border-radius:14px;padding:16px 18px;color:#f4cbd0;margin:10px 0 32px}.notice strong{color:#fff}.sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.source{background:var(--panel);border:1px solid #ffffff12;padding:18px;border-radius:14px}.source h3{margin:0 0 6px}.source p{margin:0 0 12px;color:var(--muted);font-size:13px}.source a{color:#ff7887;font-weight:800}
+footer{border-top:1px solid #ffffff14;padding:25px 0 36px;color:var(--muted);font-size:12px}.empty{display:none;color:var(--muted);padding:22px 0}
+@media(max-width:720px){.navlinks{gap:12px;font-size:12px}.nav{height:60px}.hero{padding:42px 0 25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.poster{height:145px}.cardbody{padding:13px}.card h3{font-size:16px}.sources{grid-template-columns:1fr}}
+@media(max-width:430px){.brand{font-size:19px}.navlinks a:nth-child(2){display:none}.grid{grid-template-columns:1fr 1fr}.poster{height:122px}.poster .symbol{font-size:42px}.searchrow{gap:7px}.searchrow button{padding:12px}.hero p{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#"><span>▶</span> MOVIE HUB</a>
+  <nav class="navlinks"><a href="#discover">Discover</a><a href="#categories">Collections</a><a href="#sources">Legal sources</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="eyebrow">Your cinema, your way</div>
+  <h1>Discover. Watch.<br><em>Download legally.</em></h1>
+  <p>Explore classic films, documentaries and independent movies that are offered free by their rights holders or released under public-domain or open licences.</p>
+  <div class="searchrow"><input id="search" type="search" placeholder="Search collections…" aria-label="Search collections"><button onclick="filterCards()">Search</button></div>
+</section>
+<section class="section" id="discover">
+ <div class="sectionhead"><div><h2>Explore Movie Hub</h2><p>Start with these curated legal-film collections.</p></div></div>
+ <div class="grid" id="cards">
+  <article class="card" data-terms="classic feature films old cinema archive">
+   <div class="poster"><span class="symbol">🎞️</span><small>CLASSIC CINEMA</small></div>
+   <div class="cardbody"><span class="tag">Film collection</span><h3>Classic Feature Films</h3><p>Browse historic feature films. Check each title's rights and download options before saving.</p><a class="btn" href="https://archive.org/details/feature_films" target="_blank" rel="noopener">Explore collection ↗</a></div>
+  </article>
+  <article class="card" data-terms="prelinger documentary educational history">
+   <div class="poster" style="background:linear-gradient(135deg,#18313a,#15151d)"><span class="symbol">📽️</span><small>ARCHIVE FILMS</small></div>
+   <div class="cardbody"><span class="tag">Archive collection</span><h3>Prelinger Archives</h3><p>Historical, educational and ephemeral films. Licence terms vary by item; review the rights statement.</p><a class="btn" href="https://archive.org/details/prelinger" target="_blank" rel="noopener">Explore archive ↗</a></div>
+  </article>
+  <article class="card" data-terms="library congress historical silent films">
+   <div class="poster" style="background:linear-gradient(135deg,#382a13,#15151d)"><span class="symbol">🏛️</span><small>PUBLIC COLLECTIONS</small></div>
+   <div class="cardbody"><span class="tag">Library collection</span><h3>Library of Congress</h3><p>Discover historical moving images and read the rights and access notes attached to each record.</p><a class="btn" href="https://www.loc.gov/film-and-videos/" target="_blank" rel="noopener">Browse films ↗</a></div>
+  </article>
+  <article class="card" data-terms="government documentary educational national archives">
+   <div class="poster" style="background:linear-gradient(135deg,#18341f,#15151d)"><span class="symbol">🎬</span><small>DOCUMENTARIES</small></div>
+   <div class="cardbody"><span class="tag">Public records</span><h3>National Archives</h3><p>Find government-produced films and historical footage; confirm the item-level reuse conditions.</p><a class="btn" href="https://www.archives.gov/research/motion-pictures" target="_blank" rel="noopener">Browse archive ↗</a></div>
+  </article>
+  <article class="card" data-terms="creative commons independent filmmakers movies">
+   <div class="poster" style="background:linear-gradient(135deg,#32182f,#15151d)"><span class="symbol">✨</span><small>INDIE FILMS</small></div>
+   <div class="cardbody"><span class="tag">Open licences</span><h3>Creative Commons Films</h3><p>Look for films whose creators have explicitly provided a Creative Commons licence.</p><a class="btn" href="https://creativecommons.org/" target="_blank" rel="noopener">Understand licences ↗</a></div>
+  </article>
+  <article class="card" data-terms="internet archive movies videos download">
+   <div class="poster" style="background:linear-gradient(135deg,#3c1717,#15151d)"><span class="symbol">🍿</span><small>MOVIE LIBRARY</small></div>
+   <div class="cardbody"><span class="tag">Browse & search</span><h3>Internet Archive Movies</h3><p>A large movie library. Hosting does not automatically mean a film is public domain—verify each title.</p><a class="btn" href="https://archive.org/details/movies" target="_blank" rel="noopener">Find movies ↗</a></div>
+  </article>
+ </div>
+ <div class="empty" id="empty">No collections found. Try another search.</div>
+</section>
+<section class="section" id="categories">
+ <div class="sectionhead"><div><h2>Browse by mood</h2><p>Quick links to explore different kinds of films.</p></div></div>
+ <div class="sources">
+  <div class="source"><h3>🎭 Drama & Classics</h3><p>Explore classic cinema and historic feature films.</p><a href="https://archive.org/details/feature_films" target="_blank" rel="noopener">Explore classics ↗</a></div>
+  <div class="source"><h3>🌍 Documentaries</h3><p>Find educational and historical films in public collections.</p><a href="https://www.archives.gov/research/motion-pictures" target="_blank" rel="noopener">Explore documentaries ↗</a></div>
+ </div>
+</section>
+<div class="notice"><strong>Copyright reminder:</strong> Movie Hub links to external collections; it does not host or re-upload movies. A free-to-view or downloadable file is not automatically free to redistribute. Before downloading or sharing, check the individual film's rights statement and licence, especially for use in India.</div>
+<section class="section" id="sources"><div class="sectionhead"><div><h2>Trusted starting points</h2><p>Always follow the source site's terms and item-specific rights information.</p></div></div>
+<div class="sources">
+ <div class="source"><h3>Internet Archive help</h3><p>Explains what can be uploaded and why copyright status must be checked.</p><a href="https://archivesupport.zendesk.com/hc/en-us/articles/360017808151-Movies-and-Videos-A-Basic-Guide" target="_blank" rel="noopener">Read copyright guidance ↗</a></div>
+ <div class="source"><h3>Library of Congress</h3><p>Research historical film collections and access conditions.</p><a href="https://www.loc.gov/film-and-videos/" target="_blank" rel="noopener">Visit collection ↗</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Movie Hub · Created by ADNAN HASSAN DAR · A legal-film discovery portal. External websites are independently operated and their content and terms may change.</div></footer>
+<script>
+const input=document.getElementById('search');
+function filterCards(){const q=input.value.trim().toLowerCase();let shown=0;document.querySelectorAll('#cards .card').forEach(card=>{const match=(card.innerText+' '+card.dataset.terms).toLowerCase().includes(q);card.style.display=match?'flex':'none';if(match)shown++});document.getElementById('empty').style.display=shown?'none':'block'}
+input.addEventListener('input',filterCards);
+</script>
+</body></html>
